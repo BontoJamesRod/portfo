@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>James Rod Bonto · Portfolio</title>
+  <meta name="description" content="Portfolio of James Rod Bonto, full-stack developer and Computer Engineering student from Albay, Philippines. Web GIS, data pipelines and AI agents." />
+  <meta name="theme-color" content="#3d4650" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="James Rod Bonto · Portfolio" />
+  <meta property="og:description" content="Full-stack developer and Computer Engineering student from Albay, Philippines. Web GIS, data pipelines and AI agents." />
+  <link rel="canonical" href="https://bontojamesrod.github.io/porti/" />
+  <meta property="og:url" content="https://bontojamesrod.github.io/porti/" />
+    <meta property="og:image" content="https://bontojamesrod.github.io/porti/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="James Rod Bonto, full-stack developer, over a photographed plate of a sea at dawn" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bontojamesrod.github.io/porti/assets/og.jpg" />
+    <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"James Rod Bonto","url":"https://bontojamesrod.github.io/porti/","image":"https://bontojamesrod.github.io/porti/assets/og.jpg","jobTitle":"Full Stack Developer Intern","worksFor":{"@type":"Organization","name":"CertiCode"},"affiliation":{"@type":"CollegeOrUniversity","name":"Bicol University Polangui"},"sameAs":["https://github.com/BontoJamesRod","https://www.linkedin.com/in/james-rod-bonto-2a6910386/"]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d4650'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23f3e7d0'/%3E%3Crect x='4' y='20' width='24' height='1.5' fill='%233d4650'/%3E%3C/svg%3E" />
+  <link rel="preload" href="vendor/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/plates/dawn-wave.webp" as="image" fetchpriority="high" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Decide full or calm motion before anything paints. Calm when the computer asks for less motion
+       (Windows "Animation effects" off, "Adjust for best performance", Remote Desktop, iOS Reduce Motion)
+       and the visitor hasn't chosen otherwise with the Motion switch. Then a safety net: if the page
+       script never starts (blocked, failed to load, crashed), show every word and picture anyway. */
+    (function () {
+      var d = document.documentElement, pref = null, os = false;
+      var q = /[?&]motion=(full|calm)/.exec(location.search);
+      try { pref = q ? q[1] : localStorage.getItem('painting-motion'); } catch (e) { pref = q && q[1]; }
+      try { os = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      var calm = pref ? pref === 'calm' : os;
+      d.className += calm ? ' calm' : ' js-motion';
+      d.setAttribute('data-motion-source', pref ? 'chosen' : os ? 'os' : 'default');
+      addEventListener('load', function () {
+        if (!window.__paintingReady) { d.className = d.className.replace('js-motion', '') + ' fallback'; }
+      });
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" data-scroll-to>James Rod Bonto</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-scroll-to data-nav="about">About</a>
+      <a href="#work" data-scroll-to data-nav="work">Work</a>
+      <a href="#experience" data-scroll-to data-nav="experience">Experience</a>
+      <a href="#contact" data-scroll-to data-nav="contact">Contact</a>
+    </nav>
+    <div class="topbar__end">
+      <a class="topbar__resume" href="assets/James_Rod_Bonto_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="motion" type="button" aria-pressed="true" hidden>
+        <svg class="motion__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 9c2-4 4-4 6 0s4 4 6 0" /><path d="M1 5c2-4 4-4 6 0s4 4 6 0" opacity=".45" /></svg>
+        <span class="motion__label">Full motion</span>
+      </button>
+      <button class="sound" type="button" aria-pressed="false" hidden>
+        <svg class="sound__off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h2.5L8 13V3L4.5 6zM11 6l4 4M15 6l-4 4" /></svg>
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__label">Sound off</span>
+      </button>
+      <p class="clock" aria-hidden="true">
+        <svg class="clock__dial" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" /><line class="clock__h" x1="10" y1="10" x2="10" y2="5" /><line class="clock__m" x1="10" y1="10" x2="10" y2="3" /></svg>
+        <span class="clock__time">05:40</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="top">
+    
+    <section class="chapter" data-phase="dawn" aria-label="Introduction">
+      <div class="reel reel--hero" data-reel="hero">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <h1 class="reel__title" data-reveal="words">James Rod Bonto</h1>
+              <p class="reel__lede" data-reveal="lines">Full-stack developer intern at CertiCode and Computer Engineering student. Web GIS, data pipelines and AI agents, built in Albay, Philippines</p>
+              <a class="quicklook" href="recruiters/">Short on time? One-page version →</a>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="chapter" data-phase="dawn" aria-labelledby="about-title">
+      <div class="reel" data-reel="about">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time" data-reveal="scramble">First light, 07:00</p>
+              <h2 id="about-title" class="reel__title" data-reveal="words">About</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body body--about">
+        <p class="lead" data-reveal="lines">I build full-stack platforms, Python data and GIS pipelines, and AI agents, and I take them from the data model all the way to production.</p>
+        <p data-reveal="lines">I led Team Angkol Claude to a challenge win at NASA Space Apps 2026 with Mayon Radar Watch, which reads NISAR radar to show where new volcanic material landed around Mayon. Before that, I was the sole engineer behind the platform Accelerate CPD now runs its daily operations on.</p>
+        <dl class="facts" data-rows>
+          <div><dt>Based in</dt><dd>Albay, Philippines</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack, Web GIS, AI agents</dd></div>
+          <div><dt>Now</dt><dd>Full Stack Developer Intern, CertiCode · ML Engineering Intern, FlyRank AI</dd></div>
+          <div><dt>Studying</dt><dd>BS Computer Engineering, Bicol University</dd></div>
+        </dl>
+        <dl class="facts skills" data-rows aria-label="Skills">
+          <div><dt>Web</dt><dd>React, TypeScript, Vite, Node.js, Express, FastAPI, PostgreSQL, Prisma</dd></div>
+          <div><dt>Data and maps</dt><dd>Python, NumPy, xarray, rasterio, Leaflet, MapLibre GL JS</dd></div>
+          <div><dt>AI</dt><dd>Claude API, MCP, LLM agents and evaluation, scikit-learn</dd></div>
+          <div><dt>Engineering</dt><dd>GitHub Actions, Docker, pytest, Vitest, Playwright, Linux</dd></div>
+          <div><dt>Hardware and systems</dt><dd>C, Rust, Verilog, microcontrollers, PCB design</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="work" class="chapter" data-phase="noon" aria-labelledby="work-title">
+      <div class="reel" data-reel="work">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time" data-reveal="scramble">Afternoon, 15:30</p>
+              <h2 id="work-title" class="reel__title" data-reveal="words">Selected work</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <ol class="index" role="list" data-rows>
+          <li class="index__row" data-preview="noon-mayon">
+            <div class="index__link">
+              <span class="index__no">01</span>
+              <a class="index__name" href="projects/mayon-radar-watch/">Mayon Radar Watch</a>
+              <div class="index__what">Finds new volcanic material around Mayon from satellite radar. Global Nominee, NASA Space Apps 2026
+                <span class="index__stack">Python · NISAR · Leaflet · MapLibre GL JS</span>
+                <span class="index__links"><a href="projects/mayon-radar-watch/" aria-label="Mayon Radar Watch: Case study">Case study</a> <a href="https://bontojamesrod.github.io/Mayon-Radar-Watch/" target="_blank" rel="noopener" aria-label="Mayon Radar Watch: Live map">Live map</a> <a href="https://github.com/BontoJamesRod/Mayon-Radar-Watch" target="_blank" rel="noopener" aria-label="Mayon Radar Watch: Code">Code</a> <a href="projects/mayon-radar-watch/files/James_Rod_Bonto_Mayon_Radar_Watch_Project_Portfolio.pdf" target="_blank" rel="noopener" data-preview="noon-mayon-pdf" aria-label="Mayon Radar Watch: PDF">PDF</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-accelerate">
+            <div class="index__link">
+              <span class="index__no">02</span>
+              <a class="index__name" href="projects/accelerate-tms/">Accelerate TMS</a>
+              <div class="index__what">Operations platform in daily use at Accelerate CPD. Sole developer; code is private
+                <span class="index__stack">React · Express · PostgreSQL · Prisma</span>
+                <span class="index__links"><a href="projects/accelerate-tms/" aria-label="Accelerate TMS: Case study">Case study</a> <a href="projects/accelerate-tms/#proof" data-preview="noon-accelerate-work" aria-label="Accelerate TMS: Proof of work">Proof of work</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-firstpr">
+            <div class="index__link">
+              <span class="index__no">03</span>
+              <a class="index__name" href="projects/firstpr/">FirstPR</a>
+              <div class="index__what">AI agent that reads a repo before suggesting a first issue. Named the right file on 23 of 25 real issues
+                <span class="index__stack">Python · FastAPI · Claude API · MCP · Docker</span>
+                <span class="index__links"><a href="projects/firstpr/" aria-label="FirstPR: Case study">Case study</a> <a href="https://firstpr.onrender.com" target="_blank" rel="noopener" aria-label="FirstPR: Live app">Live app</a> <a href="https://github.com/BontoJamesRod/firstpr" target="_blank" rel="noopener" aria-label="FirstPR: Code">Code</a> <a href="projects/firstpr/files/James_Rod_Bonto_FirstPR_Project_Portfolio.pdf" target="_blank" rel="noopener" data-preview="noon-firstpr-pdf" aria-label="FirstPR: PDF">PDF</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-wavewhy">
+            <div class="index__link">
+              <span class="index__no">04</span>
+              <a class="index__name" href="https://github.com/BontoJamesRod/wavewhy" target="_blank" rel="noopener">WaveWhy</a>
+              <div class="index__what">Finds the line that broke a Verilog design. Right first time on 92% of 209 test bugs
+                <span class="index__stack">Python · Icarus Verilog · pyslang</span>
+                <span class="index__links"><a href="https://github.com/BontoJamesRod/wavewhy" target="_blank" rel="noopener" aria-label="WaveWhy: Code">Code</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-kaligtasan">
+            <div class="index__link">
+              <span class="index__no">05</span>
+              <a class="index__name" href="https://bontojamesrod.github.io/kaligtasan-id/" target="_blank" rel="noopener">Kaligtasan ID</a>
+              <div class="index__what">Household QR IDs for evacuation centers, working offline
+                <span class="index__stack">PWA · QR codes · IndexedDB</span>
+                <span class="index__links"><a href="https://bontojamesrod.github.io/kaligtasan-id/" target="_blank" rel="noopener" aria-label="Kaligtasan ID: Live app">Live app</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-bupnavi">
+            <div class="index__link">
+              <span class="index__no">06</span>
+              <a class="index__name" href="https://bontojamesrod.github.io/bup-navi/" target="_blank" rel="noopener">BUP Navi</a>
+              <div class="index__what">Campus wayfinding for BU Polangui, working offline
+                <span class="index__stack">React · Leaflet · PWA</span>
+                <span class="index__links"><a href="https://bontojamesrod.github.io/bup-navi/" target="_blank" rel="noopener" aria-label="BUP Navi: Live app">Live app</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-kmap">
+            <div class="index__link">
+              <span class="index__no">07</span>
+              <a class="index__name" href="https://bontojamesrod.github.io/kmap-solver/" target="_blank" rel="noopener">K-Map Solver</a>
+              <div class="index__what">Logic minimization, solved step by step
+                <span class="index__stack">React</span>
+                <span class="index__links"><a href="https://bontojamesrod.github.io/kmap-solver/" target="_blank" rel="noopener" aria-label="K-Map Solver: Live app">Live app</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-driftlight">
+            <div class="index__link">
+              <span class="index__no">08</span>
+              <a class="index__name" href="https://bontojamesrod.github.io/game/" target="_blank" rel="noopener">Driftlight</a>
+              <div class="index__what">Particle game that runs in the browser
+                <span class="index__stack">Rust · WebAssembly · WebGL2 · TypeScript</span>
+                <span class="index__links"><a href="https://bontojamesrod.github.io/game/" target="_blank" rel="noopener" aria-label="Driftlight: Play">Play</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-saamingbahay">
+            <div class="index__link">
+              <span class="index__no">09</span>
+              <a class="index__name" href="https://github.com/BontoJamesRod/sa-aming-bahay-game" target="_blank" rel="noopener">Sa Aming Bahay</a>
+              <div class="index__what">First-person horror game with three endings, for Windows
+                <span class="index__stack">Godot 4</span>
+                <span class="index__links"><a href="https://github.com/BontoJamesRod/sa-aming-bahay-game" target="_blank" rel="noopener" aria-label="Sa Aming Bahay: Download">Download</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+          <li class="index__row" data-preview="noon-laundry">
+            <div class="index__link">
+              <span class="index__no">10</span>
+              <a class="index__name" href="https://github.com/ncole042004-eng/Laundry-Service" target="_blank" rel="noopener">Laundry Service</a>
+              <div class="index__what">Point-of-sale app, TESDA NC III team project
+                <span class="index__stack">Java Swing · MySQL</span>
+                <span class="index__links"><a href="https://github.com/ncole042004-eng/Laundry-Service" target="_blank" rel="noopener" aria-label="Laundry Service: Code">Code</a></span>
+              </div>
+              <span class="index__year">2026</span>
+            </div>
+          </li>
+        </ol>
+        <p class="index__also">Also built: Silungan, flood shelter assignment, and Air Lock, storm preparedness (both private); and an LM1875T audio amplifier on a custom PCB.</p>
+        <figure class="peek" aria-hidden="true"><img alt="" /></figure>
+      </div>
+    </section>
+
+    <section id="experience" class="chapter" data-phase="dusk" aria-labelledby="experience-title">
+      <div class="reel" data-reel="experience">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time" data-reveal="scramble">Dusk, 19:20</p>
+              <h2 id="experience-title" class="reel__title" data-reveal="words">Experience</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body">
+        <ol class="timeline" role="list" data-rows>
+          <li><span class="timeline__when">Dec 2026 – now</span><div><h3>Full Stack Developer Intern, CertiCode</h3><p>Remote internship with CertiCode, an IT services, consulting and training company based in Makati City. Assigned to the development team building web applications for clients, and testing client mobile apps and game builds.</p></div></li>
+          <li><span class="timeline__when">Aug 2026 – now</span><div><h3>ML Engineering Intern, FlyRank AI</h3><p>Remote, on the AI team. Found that 18.7% of page-one search impressions (2,726 pages) went to pages earning under half the median click rate for their position, and caught a model whose lead over a hand-written rule reversed on clients it hadn't seen.</p></div></li>
+          <li><span class="timeline__when">Nov 2026</span><div><h3>Project Lead, Team Angkol Claude</h3><p>NASA Space Apps Challenge 2026, Legazpi City. Led a team of four as Web GIS developer and data scientist on Mayon Radar Watch. Won the Dancing with the SARs challenge, plus 2nd Runner Up and Best Local Disaster Insight among 46 teams, and was named a Global Nominee for the Bicol Region. <a class="timeline__link" href="https://www.spaceappschallenge.org/2026/find-a-team/angkol-claude/?tab=project" target="_blank" rel="noopener">See our team submission ↗</a> <a class="timeline__link" href="projects/mayon-radar-watch/">Read the case study</a></p></div></li>
+          <li><span class="timeline__when">Jul – Sep 2026</span><div><h3>Full-Stack Developer Intern, Accelerate CPD</h3><p>Built Accelerate TMS, a role-based web app that put the company's client requests from email, Viber, Messenger and phone into one shared task list. Sole developer from data model to production; shipped in four weeks, adopted for daily operations, and supported through September. <a class="timeline__link" href="projects/accelerate-tms/">See the project</a></p></div></li>
+          <li><span class="timeline__when">2025 – now</span><div><h3>Lead Academic Director, BU ICpEP Student Edition</h3><p>Event head for the “Intelligent Vision” webinar on machine learning and image processing: two sessions with up to 72 participants, pubmats and certificates I designed, and 71 automated e-certificates. Also event head for the CpE Challenge 2026 Quiz Bowl: 18 teams of three, six facilitators, and 30 questions approved by a panel of CpE professors. <a class="timeline__link" href="assets/Intelligent_Vision_Event_Portfolio.pdf" target="_blank" rel="noopener">See the event portfolio</a> <a class="timeline__link" href="https://www.facebook.com/icpepsebu" target="_blank" rel="noopener">BU ICpEP.SE on Facebook ↗</a></p></div></li>
+          <li><span class="timeline__when">May – Jul 2026</span><div><h3>Programming (Java) NC III, NRG Info-Tech / TESDA</h3><p>Completed TESDA's Java programming certification track: 360 hours of training, then 120 hours of industry learning at Accelerate. <a class="timeline__link" href="projects/tesda-nc3/">See the NC III portfolio</a></p></div></li>
+          <li><span class="timeline__when">2024 – 2028</span><div><h3>BS Computer Engineering, Bicol University Polangui</h3><p>Dean's Lister. Coursework in data structures and algorithms, computer architecture, operating systems and embedded systems.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="chapter" data-phase="night" aria-labelledby="contact-title">
+      <div class="reel" data-reel="contact">
+        <div class="reel__stage">
+          <div class="reel__plates"></div>
+          <div class="reel__third">
+            <div class="reel__words">
+              <p class="reel__time" data-reveal="scramble">Night, 23:00</p>
+              <h2 id="contact-title" class="reel__title" data-reveal="words">Say goodnight</h2>
+            </div>
+            <p class="reel__caption"><span class="reel__count">01</span><span class="reel__cap"></span></p>
+          </div>
+        </div>
+      </div>
+      <div class="body body--contact">
+        <p class="lead" data-reveal="lines">Have a project, an internship, or a question? Leave a note before the lights go out.</p>
+        <div class="mail-row">
+          <a class="mail" href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">Send me an email</a>
+          <button class="copy-mail" type="button" data-copy="jamesrodbobier.bonto24@bicol-u.edu.ph" aria-live="polite" hidden>Copy address</button>
+        </div>
+        <dl class="facts contact-facts">
+          <div><dt>Email</dt><dd><a href="mailto:jamesrodbobier.bonto24@bicol-u.edu.ph">jamesrodbobier.bonto24@bicol-u.edu.ph</a></dd></div>
+          <div><dt>Based in</dt><dd>Tabaco City, Albay, Philippines</dd></div>
+        </dl>
+        <a class="resume" href="assets/James_Rod_Bonto_Resume.pdf" download>Download my resume (PDF)</a>
+        <ul class="socials" role="list">
+          <li><a href="https://github.com/BontoJamesRod" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/james-rod-bonto-2a6910386/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/jamesrod.bonto.9" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <footer class="footer">
+          <button class="again" type="button" data-again>Back to first light</button>
+          <p>© <span data-year>2026</span> James Rod Bonto</p>
+          <details class="credits">
+            <summary>Image credits (<span class="credits__count"></span>)</summary>
+            <p>Plates rephotographed from public-domain works at the Metropolitan Museum of Art and the Art Institute of Chicago, and from my own event photos and project screenshots. Mayon plate: Mayon Radar Watch, imagery EOxCloudless 2024 by EOX (CC BY-NC-SA 4.0).</p>
+            <ul class="credits__list" role="list"></ul>
+          </details>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <p class="hint" aria-hidden="true"><span class="hint__text">Open</span></p>
+  <div class="leak" aria-hidden="true"></div>
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/Draggable.min.js"></script>
+  <script src="vendor/InertiaPlugin.min.js"></script>
+  <script src="vendor/ScrambleTextPlugin.min.js"></script>
+  <script src="vendor/CustomEase.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/plates.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
