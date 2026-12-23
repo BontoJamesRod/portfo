@@ -1,0 +1,31 @@
+# Checks every pull request for changes that would make the site slower.
+# https://github.com/BontoJamesRod/perf-guard
+name: Perf Guard
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# A new push cancels the run for the previous push.
+concurrency:
+  group: perf-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  perf-guard:
+    name: Perf Guard (${{ matrix.device }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # show both results, even if one device fails
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: BontoJamesRod/perf-guard@v1
+        with:
+          device: ${{ matrix.device }}
+          pages: |
+            /
+            /recruiters/
