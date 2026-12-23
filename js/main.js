@@ -20,10 +20,11 @@
   const S = window.PaintingSound;
   // weak computers: lighter effects (forced with ?lite in the address, for testing)
   let lite = /[?&]lite\b/.test(location.search);
-  // Phones start light rather than waiting to stutter: nothing moves unless you move it, no full-screen
-  // overlays, fewer pictures, and the camera shows a whole picture instead of a slice of it.
+  // Phones get the same effects, done cheaply: idle drift runs as CSS animations on the graphics chip
+  // (css .phone .is-live), overlays don't blend with the page, and the camera shows whole pictures.
+  // A phone that still can't keep up drops to lite by itself, like any slow computer.
   const phone = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 600;
-  if (phone) { lite = true; root.classList.add('phone'); }
+  if (phone) root.classList.add('phone');
   if (lite) root.classList.add('lite');
 
   gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin, ScrambleTextPlugin, CustomEase);
@@ -108,18 +109,18 @@
      running off it. fit: photos and screenshots are shown whole; paintings still fill the screen. */
   const PRINT_SLOTS = [{ x: 28, y: 59, w: 36, r: -3 }, { x: 72, y: 60, w: 36, r: 3 }];
   const ON_PHONE = {
-    hero: { cuts: [0, 2, 7], slots: [{ x: 31, y: 27, w: 40, r: -4 }, { x: 71, y: 41, w: 42, r: 3 }, { x: 75, y: 21, w: 28, r: 4 }] },
+    hero: { cuts: [0, 2, 7], slots: [{ x: 31, y: 27, w: 40, r: -4 }, { x: 71, y: 41, w: 42, r: 3 }, { x: 75, y: 21, w: 28, r: 4 }], cutouts: [{ id: 'cut-moon', x: 54, y: 12, w: 12, r: 0, d: 0.5 }] },
     about: { cuts: [0, 2], fit: true },
     work: { cuts: [0, 1, 2, 4, 5], fit: true },
     experience: { cuts: [0, 1, 7], fit: true },
-    contact: { cuts: [0, 2] },
+    contact: { cuts: [0, 2], cutouts: [{ id: 'cut-moon', x: 70, y: 30, w: 24, r: 0, d: 0.5, rise: true }] },
   };
   if (phone) {
     for (const [name, o] of Object.entries(ON_PHONE)) {
       const c = SCENES[name], slots = o.slots || PRINT_SLOTS;
       c.base = o.cuts.map((i) => c.base[i]);
       c.prints = c.prints.slice(0, slots.length).map((pr, i) => ({ ...pr, ...slots[i], placed: true }));
-      c.cuts = [];
+      c.cuts = (o.cutouts || []).map((k) => ({ ...k, placed: true }));
       c.fit = o.fit;
     }
   }
@@ -351,6 +352,7 @@
       trigger: el, start: 'top bottom', end: 'bottom top',
       onToggle: ({ isActive }) => {
         scene.active = isActive;
+        el.classList.toggle('is-live', isActive); // css drift runs only for scenes on screen
         sharpen(scene, isActive);
         if (!isActive) scene.layers.forEach((L) => setInteractive(L, false));
       },
@@ -411,7 +413,7 @@
   // a cut: a soft flash, a small jolt in the frame, a shutter
   function cutFx(scene) {
     S.shutter();
-    if (reduceMotion || phone) return; // on a phone the cut itself is enough
+    if (reduceMotion) return;
     scene.kick = 1;
     gsap.fromTo(scene.flash, { opacity: 0.14 }, { opacity: 0, duration: 0.45, ease: 'power2.out', overwrite: true });
   }
@@ -449,13 +451,14 @@
     if (!reduceMotion) {
       // dealt in from below with a spin
       y += (1 - enter) * vh * (phone ? 0.06 : 0.8); // on a phone they'd cross the title on the way in
-      r += (1 - enter) * (phone ? 4 : 18) * sign;
+      if (phone && !cut) x += (1 - enter) * vw * (spec.x < 50 ? -0.6 : 0.6); // so they slide in from the sides instead
+      r += (1 - enter) * 18 * sign;
       // nearer layers slide past faster
-      y -= since * spec.d * vh * (phone ? 0.03 : 0.2);
+      y -= since * spec.d * vh * (phone ? 0.08 : 0.2);
       if (spec.rise) y -= p * vh * 0.12;
       if (cut) r += p * spec.d * 14 * sign;
       // paper breathing in a draught; cut-outs float like leaves on water
-      if (!lite) { // drifting restyles every print on every frame, even when nobody is touching the page
+      if (!lite && !phone) { // restyles every print on every frame; phones do it in CSS instead
         const a = cut ? 1 : 0.35;
         x += Math.cos(time * 0.5 + L.ph) * 6 * a * spec.d;
         y += Math.sin(time * 0.7 + L.ph) * 7 * a * spec.d;
@@ -506,7 +509,7 @@
     scene.crash *= 1 - damp(0.085, dt); // fast at first, then settles: the shape of a crash zoom
     const lean = reduceMotion ? 0 : 1;
     // handheld: the plate was photographed by hand, so it breathes a couple of pixels, never more
-    const hand = reduceMotion || lite ? 0 : 1;
+    const hand = reduceMotion || lite || phone ? 0 : 1;
     const hx = hand * (Math.sin(time * 0.31) * 2.2 + Math.sin(time * 0.73 + 1.3) * 1.1);
     const hy = hand * (Math.cos(time * 0.27) * 1.8 + Math.sin(time * 0.61 + 0.4) * 0.9);
     const ox = -pointer.sx * 12 * lean + hx, oy = -pointer.sy * 9 * lean + scene.kick * 10 + hy;
@@ -764,21 +767,21 @@
   function revealWords(el, delay = 0) {
     if (reduceMotion || el._revealed) return;
     el._revealed = true;
-    if (phone) { fadeUp(el, delay); return; }
     fontsReady.then(() => wordsIn(el, delay));
   }
   function wordsIn(el, delay) {
     const split = SplitText.create(el, { type: 'words', aria: 'none' });
     gsap.set(el, { opacity: 1 });
     gsap.from(split.words, {
-      opacity: 0, filter: lite ? 'none' : 'blur(10px)', y: 14, duration: 1.1, ease: EASE, stagger: 0.06, delay,
+      opacity: 0, filter: lite || phone ? 'none' : 'blur(10px)', y: 14, duration: 1.1, ease: EASE, stagger: 0.06, delay,
       onComplete: () => gsap.set(split.words, { clearProps: 'filter,transform' }),
     });
   }
   function revealLines(el, { delay = 0, onScroll = true } = {}) {
     if (reduceMotion || el._revealed) return;
     el._revealed = true;
-    if (phone) { fadeUp(el, delay, onScroll ? { trigger: el, start: 'top 92%', once: true } : undefined); return; }
+    // the big lines rise one by one; long paragraphs fade as one block on phones
+    if (phone && onScroll && !el.classList.contains('lead')) { fadeUp(el, delay, onScroll ? { trigger: el, start: 'top 92%', once: true } : undefined); return; }
     gsap.set(el, { opacity: 1 });
     SplitText.create(el, {
       type: 'lines', mask: 'lines', autoSplit: true, aria: 'none',
@@ -792,7 +795,6 @@
     if (!el || reduceMotion) return;
     const text = el.textContent;
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    if (phone) return;
     gsap.to(el, { duration: 1.1, ease: 'none', scrambleText: { text, chars: '0123456789:', revealDelay: 0.2, speed: 0.8 } });
   }
 
@@ -809,10 +811,9 @@
     // lists: the rules draw across, then each row rises
     document.querySelectorAll('[data-rows]').forEach((list) => {
       const rows = [...list.children];
-      if (phone) { // each row fades in on its own; no lines drawing across
-        list.style.setProperty('--rule', 1);
-        gsap.set(rows, { opacity: 0 });
-        ScrollTrigger.batch(rows, { start: 'top 95%', once: true, onEnter: (els) => gsap.to(els, { opacity: 1, duration: 0.5, ease: EASE, stagger: 0.06 }) });
+      if (phone) { // the same reveal, but each row gets one class and CSS transitions do the rest
+        ScrollTrigger.create({ trigger: list, start: 'top 90%', once: true, onEnter: () => list.classList.add('is-in') });
+        ScrollTrigger.batch(rows, { start: 'top 94%', once: true, onEnter: (els) => els.forEach((r, i) => { r.style.transitionDelay = `${i * 0.07}s`; r.classList.add('is-in'); }) });
         return;
       }
       gsap.set(rows, { opacity: 0, y: 24, '--rule': 0 });
@@ -961,7 +962,7 @@
 
   /* ── film grain: generated once; shifts and thickens with scroll speed ── */
   const grain = document.querySelector('.grain');
-  if (!phone) (() => { // a phone screen is too small to read it as film; the plates carry their own print grain
+  (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const ctx = c.getContext('2d'); const d = ctx.createImageData(256, 256);
     for (let i = 0; i < d.data.length; i += 4) {
@@ -977,7 +978,7 @@
     if (reduceMotion || lite || Math.abs(scrollDelta) < 0.5 || now - lastGrain < 80) return;
     lastGrain = now;
     grain.style.transform = `translate3d(${(Math.random() * 64) | 0}px, ${(Math.random() * 64) | 0}px, 0)`;
-    grain.style.opacity = (0.09 + Math.min(0.05, Math.abs(scrollVel) / 60000)).toFixed(3);
+    grain.style.opacity = ((phone ? 0.035 : 0.09) + Math.min(0.05, Math.abs(scrollVel) / 60000)).toFixed(3);
   }
 
   /* ── motes of light ────────────────────────────────────── */
@@ -996,7 +997,7 @@
       grd.addColorStop(0.5, `rgba(${r},${g},${b},.18)`); grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
       c.fillStyle = grd; c.fillRect(0, 0, 32, 32); sprites[k] = s;
     }
-    const MAX = vw < 720 ? 28 : 60;
+    const MAX = phone ? 20 : vw < 720 ? 28 : 60;
     const spawn = (m, where) => {
       const cfg = MOTES[phaseNow];
       m.x = Math.random() * vw;
@@ -1020,7 +1021,14 @@
       }
       S.sparkle();
     };
+    let held = 0, heldScroll = 0, skip = false;
     drawMotes = (dt) => {
+      let moved = scrollDelta;
+      if (phone) { // slow glows look the same drawn every other frame, at half the cost
+        held += dt; heldScroll += scrollDelta;
+        if ((skip = !skip)) return;
+        dt = held; moved = heldScroll; held = heldScroll = 0;
+      }
       const cfg = MOTES[phaseNow];
       const want = Math.min(MAX, Math.round(cfg.n * (vw < 720 ? 0.5 : 1)));
       const f = dt * 60;
@@ -1051,7 +1059,7 @@
         }
         const drag = Math.pow(0.97, f);
         m.vx *= drag; m.vy *= drag;
-        m.x += m.vx * f; m.y += m.vy * f - scrollDelta * m.z;
+        m.x += m.vx * f; m.y += m.vy * f - moved * m.z;
         if (m.y < -40) spawn(m, 'bottom');
         else if (m.y > wh + 40) spawn(m, 'top');
         if (m.x < -40) m.x = vw + 30; else if (m.x > vw + 40) m.x = -30;
